@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson · BeeSchool</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#code">Skip to code</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">🐝 BeeSchool</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="index.html">Home</a>
+    <a href="lessons/html/index.html" id="topic-link" hidden>Lessons</a>
+    <a href="src/index.html">Playground</a>
+  </nav>
+</header>
+
+<main class="page">
+  <div class="title-row">
+    <h1 id="lesson-title">Lesson</h1>
+    <p id="done-flag" class="done-flag" hidden><span aria-hidden="true">✓</span> Done</p>
+  </div>
+
+  <p id="missing" class="task" hidden>
+    That lesson does not exist.
+    <a href="index.html">Go back home</a>.
+  </p>
+
+  <div id="lesson-ui">
+    <p class="task" id="task-text"></p>
+
+    <div class="workspace">
+      <div class="pane">
+        <label for="code">Code</label>
+        <textarea id="code" class="editor" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-describedby="editor-help"></textarea>
+        <p id="editor-help" class="help">Tab inserts two spaces. Escape moves to the buttons. The preview updates while you type.</p>
+      </div>
+      <div class="pane">
+        <h2 id="preview-heading">Preview</h2>
+        <iframe id="preview" class="preview-frame" title="Live preview" sandbox="allow-scripts"></iframe>
+      </div>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="btn" id="check">Check</button>
+      <button type="button" class="btn secondary" id="reset">Reset</button>
+      <button type="button" class="btn secondary" id="show-solution" disabled>Show solution</button>
+      <a class="btn secondary" id="next-lesson" href="index.html">Next lesson</a>
+    </div>
+    <p id="solution-help" class="help"></p>
+    <p id="next-help" class="help" hidden>This is the last lesson.</p>
+    <p id="feedback" class="feedback" hidden></p>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>🐝 BeeSchool · open source (MIT) · progress stays in this browser</p>
+</footer>
+
+<dialog id="popup" aria-labelledby="popup-lead">
+  <h2 id="popup-lead" class="popup-lead" tabindex="-1"></h2>
+  <p id="popup-error" class="popup-error" hidden></p>
+  <p id="popup-message" class="popup-message"></p>
+  <button type="button" class="btn popup-close" id="popup-close">Close</button>
+</dialog>
+
+<noscript>
+  <p class="task">Turn on JavaScript to use this lesson.</p>
+</noscript>
+
+<script src="progress.js"></script>
+<script src="lessons/lessons.js"></script>
+<script src="lesson.js"></script>
+</body>
+</html>

@@ -5,9 +5,21 @@ You copy small examples, run them, break them on purpose, and then fix them to u
 
 ## Current scope
 
-**What it does now:** provides simple, copy‑run‑break‑fix lessons and demos in the browser (starting with HTML/CSS/JS) plus links to try some languages in official playgrounds.
-**What it does NOT do yet:** a full multi-language course, accounts/progress tracking, or in-page Python/Rust execution (those are planned later).
+**What it does now:** short HTML, CSS, and JavaScript lessons you can solve in the browser, plus a playground demo. Finished lessons are remembered on this computer.
+**What it does NOT do yet:** accounts, a full multi-language course, or running Python or Rust inside the page (those are planned later).
+
+## How to use
+
+Open `index.html` in your browser, or use the GitHub Pages site. Nothing to install.
+
+1. Pick **HTML**, **CSS**, or **JavaScript**.
+2. Open a lesson and edit the code. The preview updates while you type.
+3. Press **Check**. You get a Bravo when it works, or a hint when it does not.
+4. After three checks that still need work, **Show solution** unlocks.
+5. Finished lessons get a check mark on this computer (saved in the browser).
+
+**Playground** on the home page opens the original demo. You can still open each lesson's `start/index.html` on its own.
 
 ## 📚 First example
 
-Want to see the first BeeSchool lesson? Start here: [First BeeSchool lesson](src/index.html)
+Start from the home page: [BeeSchool lessons](index.html). The original demo is still at [Playground](src/index.html).

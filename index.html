@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BeeSchool</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#topics">Skip to topics</a>
+
+<header class="hero">
+  <img class="banner" src="assets/beeschool-banner.jpg" alt="BeeSchool banner">
+  <h1>🐝 BeeSchool</h1>
+  <p>Learn by breaking and fixing. Do the lessons in your browser. No install.</p>
+</header>
+
+<main class="page" id="topics">
+  <h2 class="sr-only">Topics</h2>
+  <nav class="topic-grid" aria-label="Lesson topics">
+    <a class="topic-btn" href="lessons/html/index.html">
+      <span class="topic-icon" aria-hidden="true">📄</span>
+      <span class="topic-name">HTML</span>
+      <span class="topic-note">the skeleton</span>
+    </a>
+    <a class="topic-btn" href="lessons/css/index.html">
+      <span class="topic-icon" aria-hidden="true">🎨</span>
+      <span class="topic-name">CSS</span>
+      <span class="topic-note">the style</span>
+    </a>
+    <a class="topic-btn" href="lessons/javascript/index.html">
+      <span class="topic-icon" aria-hidden="true">⚡</span>
+      <span class="topic-name">JavaScript</span>
+      <span class="topic-note">the brain</span>
+    </a>
+  </nav>
+  <p class="lede">The playground is the original demo: one page where you break and fix a button.</p>
+  <p class="center"><a class="btn secondary" href="src/index.html">Playground</a></p>
+</main>
+
+<footer class="site-footer">
+  <p>🐝 BeeSchool · open source (MIT) · progress stays in this browser</p>
+</footer>
+</body>
+</html>
