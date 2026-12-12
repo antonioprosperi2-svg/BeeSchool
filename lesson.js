@@ -1,8 +1,6 @@
-/* Lesson page: editor, live preview, check, hints, and solution unlock. */
+/* Lesson page: editor, live preview, check, hints, solution unlock, and autosave. */
 (function () {
   'use strict';
-
-  var TOPIC_NAMES = { html: 'HTML', css: 'CSS', javascript: 'JavaScript' };
 
   var codeEl = document.getElementById('code');
   var preview = document.getElementById('preview');
@@ -14,33 +12,78 @@
   var lessonTitle = document.getElementById('lesson-title');
   var lessonUi = document.getElementById('lesson-ui');
   var missing = document.getElementById('missing');
-  var topicLink = document.getElementById('topic-link');
+  var backLink = document.getElementById('back-lessons');
   var doneFlag = document.getElementById('done-flag');
   var solutionHelp = document.getElementById('solution-help');
   var nextHelp = document.getElementById('next-help');
   var feedback = document.getElementById('feedback');
+  var restoredNote = document.getElementById('restored-note');
   var popup = document.getElementById('popup');
   var popupLead = document.getElementById('popup-lead');
   var popupError = document.getElementById('popup-error');
   var popupMessage = document.getElementById('popup-message');
   var popupClose = document.getElementById('popup-close');
+  var confirmDialog = document.getElementById('confirm');
+  var confirmLead = document.getElementById('confirm-lead');
+  var confirmYes = document.getElementById('confirm-yes');
+  var confirmNo = document.getElementById('confirm-no');
 
   var lesson = null;
   var fails = 0;
-  var shownHtml = '';
-  var renderGen = 0;
-  var renderChain = Promise.resolve();
   var busy = false;
-  var previewTimer = 0;
   var pendingToken = '';
   var pendingTimer = 0;
+  var saveTimer = 0;
   var focusOnClose = null;
   var restored = false;
+  var confirmClosing = false;
+  var previewApi = window.BeePreview.create(preview);
+
+  function draftKey() {
+    return 'beeschool-code:' + lesson.id;
+  }
+
+  function readDraft() {
+    if (!lesson) return null;
+    try {
+      return localStorage.getItem(draftKey());
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function saveDraftNow() {
+    window.clearTimeout(saveTimer);
+    if (!lesson) return;
+    try {
+      if (codeEl.value === lesson.starter) localStorage.removeItem(draftKey());
+      else localStorage.setItem(draftKey(), codeEl.value);
+    } catch (err) {}
+  }
+
+  function scheduleSave() {
+    window.clearTimeout(saveTimer);
+    saveTimer = window.setTimeout(saveDraftNow, 400);
+  }
+
+  function onEdit() {
+    previewApi.schedule(codeEl.value);
+    scheduleSave();
+  }
 
   function findLesson(id) {
     var list = window.BEESCHOOL_LESSONS || [];
     for (var i = 0; i < list.length; i++) {
       if (list[i].id === id) return { lesson: list[i], index: i, list: list };
+    }
+    return null;
+  }
+
+  function nextInTopic(found) {
+    var list = found.list;
+    var topic = found.lesson.topic;
+    for (var i = found.index + 1; i < list.length; i++) {
+      if (list[i].topic === topic) return list[i];
     }
     return null;
   }
@@ -66,75 +109,8 @@
     return 'The page script hit a problem: ' + clean;
   }
 
-  function bridgeSource() {
-    return '<script>' +
-      'window.addEventListener("error",function(event){' +
-      'if(event&&event.message)window.__beeError=event.message;' +
-      '},true);' +
-      'window.addEventListener("message",function(event){' +
-      'var data=event.data||{};' +
-      'if(!data||data.type!=="beeschool-check")return;' +
-      'var ok=false;var error=window.__beeError||"";' +
-      'try{var check=new Function("return ("+data.fn+")")();ok=!!check(document);}' +
-      'catch(err){ok=false;error=(err&&err.message)?err.message:String(err);}' +
-      'parent.postMessage({type:"beeschool-result",token:data.token,ok:ok,error:error},"*");' +
-      '});' +
-      '<' + '/script>';
-  }
-
-  function inject(html) {
-    var bridge = bridgeSource();
-    if (/<head[^>]*>/i.test(html)) {
-      return html.replace(/<head[^>]*>/i, function (tag) { return tag + bridge; });
-    }
-    return bridge + html;
-  }
-
-  function renderPreviewNow(code, force) {
-    var html = inject(code);
-    if (!force && html === shownHtml) return Promise.resolve(true);
-    var gen = ++renderGen;
-    shownHtml = html;
-    var docHtml = html;
-    if (force) {
-      docHtml = html.replace(/<head[^>]*>/i, function (tag) {
-        return tag + '<!-- ' + gen + ' -->';
-      });
-      if (docHtml === html) docHtml = '<!-- ' + gen + ' -->' + html;
-    }
-    return new Promise(function (resolve) {
-      var settled = false;
-      function finish(ok) {
-        if (settled) return;
-        settled = true;
-        window.clearTimeout(timer);
-        preview.removeEventListener('load', onload);
-        resolve(ok);
-      }
-      function onload() { finish(true); }
-      var timer = window.setTimeout(function () { finish(false); }, 2000);
-      preview.addEventListener('load', onload);
-      preview.srcdoc = docHtml;
-    });
-  }
-
-  function renderPreview(code, force) {
-    var job = renderChain.then(function () {
-      return renderPreviewNow(code, force);
-    });
-    renderChain = job.then(function () { return undefined; }, function () { return undefined; });
-    return job;
-  }
-
-  function schedulePreview() {
-    window.clearTimeout(previewTimer);
-    previewTimer = window.setTimeout(function () {
-      renderPreview(codeEl.value, false);
-    }, 250);
-  }
-
-  function isPopupOpen() {
-    return !!(popup.open || popup.hasAttribute('open'));
+  function isOpen(dialog) {
+    return !!(dialog && (dialog.open || dialog.hasAttribute('open')));
   }
 
   function restoreFocus() {
@@ -180,6 +156,23 @@
     popupLead.focus();
   }
 
+  function closeConfirm(accepted) {
+    if (confirmClosing || !isOpen(confirmDialog)) return;
+    confirmClosing = true;
+    if (typeof confirmDialog.close === 'function' && confirmDialog.open) confirmDialog.close();
+    else confirmDialog.removeAttribute('open');
+    confirmClosing = false;
+    if (!accepted) {
+      if (focusOnClose && focusOnClose.focus) focusOnClose.focus();
+      return;
+    }
+    codeEl.value = lesson.starter;
+    saveDraftNow();
+    restoredNote.hidden = true;
+    previewApi.render(lesson.starter, true);
+    codeEl.focus();
+  }
+
   function updateSolutionHelp() {
     if (fails >= 3) {
       showBtn.disabled = false;
@@ -212,12 +205,11 @@
     if (window.BeeProgress) window.BeeProgress.mark(lesson.id);
     doneFlag.hidden = false;
     feedback.hidden = true;
-    var nextFocus = nextLink && nextLink.getAttribute('aria-disabled') !== 'true' ? nextLink : checkBtn;
     showPopup({
       title: 'Bravo! 🐝',
       error: '',
       message: 'You fixed this lesson. Nice work.',
-      focusAfter: nextFocus
+      focusAfter: nextLink
     });
   }
 
@@ -251,8 +243,9 @@
     if (!lesson || busy) return;
     busy = true;
     checkBtn.disabled = true;
-    window.clearTimeout(previewTimer);
-    renderPreview(codeEl.value, true).then(function (ready) {
+    previewApi.cancel();
+    saveDraftNow();
+    previewApi.render(codeEl.value, true).then(function (ready) {
       if (!ready) {
         busy = false;
         checkBtn.disabled = false;
@@ -264,26 +257,20 @@
   }
 
   function onReset() {
-    if (!lesson) return;
-    codeEl.value = lesson.starter;
-    renderPreview(lesson.starter, true);
-    codeEl.focus();
+    if (!lesson || isOpen(confirmDialog)) return;
+    focusOnClose = resetBtn;
+    confirmLead.textContent = 'Reset this lesson?';
+    if (typeof confirmDialog.showModal === 'function' && !confirmDialog.open) confirmDialog.showModal();
+    else confirmDialog.setAttribute('open', '');
+    confirmLead.focus();
   }
 
   function onShowSolution() {
     if (!lesson || showBtn.disabled) return;
     codeEl.value = lesson.solution;
-    renderPreview(lesson.solution, true);
+    saveDraftNow();
+    previewApi.render(lesson.solution, true);
     codeEl.focus();
-  }
-
-  function insertSpaces() {
-    var start = codeEl.selectionStart;
-    var end = codeEl.selectionEnd;
-    var value = codeEl.value;
-    codeEl.value = value.slice(0, start) + '  ' + value.slice(end);
-    codeEl.selectionStart = codeEl.selectionEnd = start + 2;
-    schedulePreview();
   }
 
   window.addEventListener('message', function (event) {
@@ -303,10 +290,24 @@
     if (event.target === popup) closePopup();
   });
   popupClose.addEventListener('click', closePopup);
+  confirmYes.addEventListener('click', function () { closeConfirm(true); });
+  confirmNo.addEventListener('click', function () { closeConfirm(false); });
+  confirmDialog.addEventListener('click', function (event) {
+    if (event.target === confirmDialog) closeConfirm(false);
+  });
+  confirmDialog.addEventListener('cancel', function (event) {
+    event.preventDefault();
+    closeConfirm(false);
+  });
 
   document.addEventListener('keydown', function (event) {
     if (event.key !== 'Escape') return;
-    if (isPopupOpen()) {
+    if (isOpen(confirmDialog)) {
+      event.preventDefault();
+      closeConfirm(false);
+      return;
+    }
+    if (isOpen(popup)) {
       event.preventDefault();
       closePopup();
       return;
@@ -314,19 +315,12 @@
     if (event.target === codeEl && checkBtn) checkBtn.focus();
   });
 
-  codeEl.addEventListener('keydown', function (event) {
-    if (event.key !== 'Tab' || event.shiftKey || event.altKey || event.ctrlKey || event.metaKey) return;
-    event.preventDefault();
-    insertSpaces();
-  });
-
-  codeEl.addEventListener('input', schedulePreview);
+  window.BeePreview.bindTab(codeEl, onEdit);
+  codeEl.addEventListener('input', onEdit);
+  window.addEventListener('pagehide', saveDraftNow);
   checkBtn.addEventListener('click', onCheck);
   resetBtn.addEventListener('click', onReset);
   showBtn.addEventListener('click', onShowSolution);
-  nextLink.addEventListener('click', function (event) {
-    if (nextLink.getAttribute('aria-disabled') === 'true') event.preventDefault();
-  });
 
   function showMissing() {
     lessonUi.hidden = true;
@@ -348,26 +342,31 @@
       return;
     }
     lesson = found.lesson;
-    var next = found.list[found.index + 1];
+    var next = nextInTopic(found);
+    var topicHref = 'lessons/' + lesson.topic + '/index.html';
     document.title = lesson.title + ' \u00b7 BeeSchool';
     lessonTitle.textContent = lesson.title;
     taskText.textContent = lesson.task;
-    codeEl.value = lesson.starter;
-    topicLink.hidden = false;
-    topicLink.href = 'lessons/' + lesson.topic + '/index.html';
-    topicLink.textContent = TOPIC_NAMES[lesson.topic] || lesson.topic;
+    backLink.hidden = false;
+    backLink.href = topicHref;
+    var saved = readDraft();
+    if (saved !== null && saved !== lesson.starter) {
+      codeEl.value = saved;
+      restoredNote.hidden = false;
+    } else {
+      codeEl.value = lesson.starter;
+    }
     if (window.BeeProgress && window.BeeProgress.has(lesson.id)) doneFlag.hidden = false;
     if (next) {
       nextLink.href = 'lesson.html?id=' + encodeURIComponent(next.id);
+      nextLink.textContent = 'Next lesson';
     } else {
-      nextLink.removeAttribute('href');
-      nextLink.setAttribute('aria-disabled', 'true');
-      nextLink.classList.add('is-disabled');
-      nextLink.tabIndex = -1;
+      nextLink.href = topicHref;
+      nextLink.textContent = 'Back to lessons';
       nextHelp.hidden = false;
     }
     updateSolutionHelp();
-    renderPreview(lesson.starter, false);
+    previewApi.render(codeEl.value, false);
   }
 
   boot();

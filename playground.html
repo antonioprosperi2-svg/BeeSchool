@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Playground · BeeSchool</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#code">Skip to code</a>
+
+<header class="site-header">
+  <a class="brand" href="index.html">🐝 BeeSchool</a>
+  <nav class="site-nav" aria-label="Site">
+    <a href="lessons/html/index.html">HTML</a>
+    <a href="lessons/css/index.html">CSS</a>
+    <a href="lessons/javascript/index.html">JavaScript</a>
+    <a href="playground.html" aria-current="page">Playground</a>
+  </nav>
+</header>
+
+<main class="page">
+  <h1>Playground</h1>
+  <p class="lede">Write HTML, CSS, and JavaScript. The preview updates while you type. Nothing here is checked.</p>
+  <p id="restored-note" class="note-restored" role="status" hidden>Your saved code was restored.</p>
+
+  <div class="workspace">
+    <div class="pane">
+      <label for="code">Code</label>
+      <textarea id="code" class="editor" spellcheck="false" autocapitalize="off" autocorrect="off" autocomplete="off" wrap="off" aria-describedby="editor-help"></textarea>
+      <p id="editor-help" class="help">Tab inserts two spaces. Escape moves to the buttons. The preview updates while you type.</p>
+    </div>
+    <div class="pane">
+      <h2 id="preview-heading">Preview</h2>
+      <iframe id="preview" class="preview-frame" title="Live preview" sandbox="allow-scripts"></iframe>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <button type="button" class="btn secondary" id="reset">Reset</button>
+    <button type="button" class="btn secondary" id="clear">Clear</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>🐝 BeeSchool · open source (MIT) · progress stays in this browser</p>
+</footer>
+
+<dialog id="confirm" aria-labelledby="confirm-lead">
+  <h2 id="confirm-lead" class="popup-lead" tabindex="-1">Reset the playground?</h2>
+  <p id="confirm-text">This brings back the example and deletes your saved code.</p>
+  <div class="toolbar">
+    <button type="button" class="btn" id="confirm-yes">Reset</button>
+    <button type="button" class="btn secondary" id="confirm-no">Cancel</button>
+  </div>
+</dialog>
+
+<noscript>
+  <p class="task">Turn on JavaScript to use the playground.</p>
+</noscript>
+
+<script src="editor.js"></script>
+<script src="playground.js"></script>
+</body>
+</html>

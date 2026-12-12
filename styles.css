@@ -79,6 +79,9 @@ a { color: var(--gold); }
 }
 
 .brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--gold);
   font-weight: 800;
   font-size: 1.25rem;
@@ -92,10 +95,27 @@ a { color: var(--gold); }
 }
 
 .site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--text);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
+}
+
+.site-nav a[aria-current="page"] {
+  color: var(--gold);
+  text-decoration-thickness: 3px;
+}
+
+.note-restored {
+  margin: 0 0 14px;
+  color: var(--text);
+  background: rgba(255, 193, 7, 0.08);
+  border-left: 4px solid var(--gold);
+  padding: 8px 12px;
+  border-radius: 8px;
 }
 
 .page {
