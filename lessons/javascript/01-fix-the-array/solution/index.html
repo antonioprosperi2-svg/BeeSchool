@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fix the array - solution</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+    .box {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 14px;
+      padding: 24px 32px;
+    }
+    h1 { color: #ffc107; margin-top: 0; }
+    #result { font-size: 1.1rem; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>Bee list</h1>
+    <p id="result">Loading...</p>
+  </div>
+
+  <script>
+    const bees = ['Maya', 'Buzz', 'Luna'];
+
+    // Fixed: start at index 0 to include every bee.
+    const names = bees.slice(0).join(', ');
+    document.getElementById('result').textContent = 'Bees: ' + names;
+  </script>
+</body>
+</html>
