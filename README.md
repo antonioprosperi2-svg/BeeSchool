@@ -1,5 +1,5 @@
 # 🐝 BeeSchool
-
+![BeeSchool](assets/beeschool-banner.jpg)
 Learn by breaking and fixing. BeeSchool is a hands-on learning site for beginners and young developers.
 You copy small examples, run them, break them on purpose, and then fix them to understand what really happens.
 
