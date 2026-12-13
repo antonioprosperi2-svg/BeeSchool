@@ -22,4 +22,4 @@ Open `index.html` in your browser, or use the GitHub Pages site. Nothing to inst
 
 ## 📚 First example
 
-Start from the home page: [BeeSchool lessons](index.html). The original demo is still at [Playground](src/index.html).
+Start from the home page: [BeeSchool lessons](https://antonioprosperi2-svg.github.io/BeeSchool). The original demo is still at [Playground](https://antonioprosperi2-svg.github.io/BeeSchool/playground.html).
