@@ -1,0 +1,367 @@
+/* HTML lessons page only. Loaded after styles.css, scoped to body.lesson-html.
+   Honey/cocoa base matches the homepage; the accent is muted orange. */
+
+.lesson-html {
+  --home-bg: #1c1611;
+  --home-surface: #261e17;
+  --home-surface-2: #30261d;
+  --home-border: #4a3b2c;
+  --home-text: #f3e9dc;
+  --home-muted: #cdbfae;
+  --home-on-accent: #1c1611;
+  --home-ok: #9ccf8f;
+  --home-code: #241910;
+  --html-accent: #e08a5a;
+  --html-accent-soft: #f2b896;
+  --html-bug: #f0a090;
+  background:
+    radial-gradient(820px 340px at 80% -12%, #3a261e 0%, transparent 62%),
+    var(--home-bg);
+  color: var(--home-text);
+  overflow-x: hidden;
+}
+
+.lesson-html :focus-visible {
+  outline-color: var(--html-accent);
+}
+
+.lesson-html .skip {
+  background: var(--html-accent);
+  color: var(--home-on-accent);
+}
+
+.lesson-html .site-header {
+  background: var(--home-surface);
+  border-bottom-color: var(--home-border);
+}
+
+.lesson-html .brand,
+.lesson-html .site-nav a[aria-current="page"] {
+  color: var(--html-accent);
+}
+
+.lesson-html .site-nav a {
+  color: var(--home-text);
+}
+
+.lesson-html h1 {
+  margin: 0;
+  color: var(--html-accent-soft);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.lesson-html .lede,
+.lesson-html .summary,
+.lesson-html .site-footer {
+  color: var(--home-muted);
+}
+
+.lesson-html .site-footer {
+  border-top-color: var(--home-border);
+}
+
+.lesson-html .html-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 440px);
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.lesson-html .html-kicker {
+  margin: 10px 0 0;
+  max-width: 36rem;
+  color: var(--home-muted);
+  font-size: 1.15rem;
+}
+
+.lesson-html .tag-stage {
+  position: relative;
+  height: 220px;
+  margin-top: 18px;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--home-code);
+  border: 1px solid var(--home-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.lesson-html .tag {
+  position: absolute;
+  color: var(--html-accent-soft);
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 15px;
+  line-height: 1.4;
+  opacity: 0;
+  animation-duration: 12s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.lesson-html .tag-html { top: 18px; left: 18px; animation-name: html-fall-1; }
+.lesson-html .tag-head { top: 50px; left: 36px; animation-name: html-fall-2; }
+.lesson-html .tag-body { top: 82px; left: 36px; animation-name: html-fall-3; }
+.lesson-html .tag-h1 { top: 114px; left: 54px; animation-name: html-fall-4; }
+.lesson-html .tag-p { top: 146px; left: 54px; animation-name: html-fall-5; }
+.lesson-html .tag-button { top: 178px; left: 54px; animation-name: html-fall-6; }
+
+.lesson-html .demo {
+  position: relative;
+  min-width: 0;
+}
+
+.lesson-html .code-window {
+  position: relative;
+  min-width: 0;
+  background: var(--home-code);
+  border: 1px solid var(--home-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.lesson-html .code-chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 52px 10px 12px;
+  background: var(--home-surface-2);
+  border-bottom: 1px solid var(--home-border);
+}
+
+.lesson-html .dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.lesson-html .dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+  background: var(--home-border);
+}
+
+.lesson-html .dots i:first-child { background: var(--html-bug); }
+.lesson-html .dots i:nth-child(2) { background: var(--html-accent); }
+.lesson-html .dots i:nth-child(3) { background: var(--home-ok); }
+
+.lesson-html .code-name {
+  color: var(--home-muted);
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 13px;
+}
+
+.lesson-html .code-body {
+  position: relative;
+  height: 9.5rem;
+  padding: 14px 16px;
+  overflow: auto;
+  color: var(--home-text);
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.lesson-html .code-body pre {
+  margin: 0;
+  white-space: pre;
+}
+
+.lesson-html .fix-badge {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--home-ok);
+  color: var(--home-on-accent);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.lesson-html .code-live { display: none; }
+
+.lesson-html .code-window.is-playing .code-static {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lesson-html .code-window.is-playing .code-live { display: block; }
+
+.lesson-html .bug-line {
+  color: var(--html-bug);
+  text-decoration: underline wavy var(--html-bug);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.lesson-html .caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--html-accent);
+  vertical-align: text-bottom;
+  animation: html-caret 1s steps(1) infinite;
+}
+
+/* BeeLadybug: inline SVG with class "bee-ladybug" (red body, black dots, head, legs).
+   Parked, it sits on the code window. html-page.js adds is-arriving, is-landed, and is-leaving.
+   Copy the <span class="bee-ladybug"> from lessons/html/index.html
+   when the CSS or JavaScript lesson pages need the same bug. */
+.lesson-html .ladybug-perch {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 36px;
+  height: 28px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lesson-html .bee-ladybug,
+.lesson-html .bee-ladybug svg {
+  display: block;
+  width: 36px;
+  height: 28px;
+}
+
+.lesson-html .code-window.is-playing .bee-ladybug:not(.is-arriving):not(.is-landed):not(.is-leaving) {
+  opacity: 0;
+}
+
+.lesson-html .bee-ladybug.is-arriving {
+  animation: ladybug-in 0.7s ease-out forwards;
+}
+
+.lesson-html .bee-ladybug.is-landed {
+  transform: translate3d(var(--lady-x), var(--lady-y), 0);
+  opacity: 1;
+}
+
+.lesson-html .bee-ladybug.is-leaving {
+  animation: ladybug-out 0.6s ease-in forwards;
+}
+
+.lesson-html .lesson-link {
+  min-height: 44px;
+  background: var(--home-surface);
+  color: var(--home-text);
+  border: 1px solid var(--home-border);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.lesson-html .lesson-link:hover,
+.lesson-html .lesson-link.is-done {
+  border-color: var(--html-accent);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+}
+
+.lesson-html .mark,
+.lesson-html .status {
+  color: var(--html-accent-soft);
+}
+
+@keyframes html-fall-1 {
+  0% { transform: translate3d(0, -180px, 0); opacity: 0; }
+  7% { opacity: 1; }
+  14% { transform: translate3d(0, 0, 0); opacity: 1; }
+  80% { transform: translate3d(0, 0, 0); opacity: 1; }
+  94%, 100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes html-fall-2 {
+  0%, 10% { transform: translate3d(0, -180px, 0); opacity: 0; }
+  16% { opacity: 1; }
+  24% { transform: translate3d(0, 0, 0); opacity: 1; }
+  80% { transform: translate3d(0, 0, 0); opacity: 1; }
+  94%, 100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes html-fall-3 {
+  0%, 18% { transform: translate3d(0, -180px, 0); opacity: 0; }
+  24% { opacity: 1; }
+  32% { transform: translate3d(0, 0, 0); opacity: 1; }
+  80% { transform: translate3d(0, 0, 0); opacity: 1; }
+  94%, 100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes html-fall-4 {
+  0%, 26% { transform: translate3d(0, -180px, 0); opacity: 0; }
+  32% { opacity: 1; }
+  40% { transform: translate3d(0, 0, 0); opacity: 1; }
+  80% { transform: translate3d(0, 0, 0); opacity: 1; }
+  94%, 100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes html-fall-5 {
+  0%, 34% { transform: translate3d(0, -180px, 0); opacity: 0; }
+  40% { opacity: 1; }
+  48% { transform: translate3d(0, 0, 0); opacity: 1; }
+  80% { transform: translate3d(0, 0, 0); opacity: 1; }
+  94%, 100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes html-fall-6 {
+  0%, 42% { transform: translate3d(0, -180px, 0); opacity: 0; }
+  48% { opacity: 1; }
+  56% { transform: translate3d(0, 0, 0); opacity: 1; }
+  80% { transform: translate3d(0, 0, 0); opacity: 1; }
+  94%, 100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes ladybug-in {
+  0% { transform: translate3d(0, 0, 0); opacity: 1; }
+  100% { transform: translate3d(var(--lady-x), var(--lady-y), 0); opacity: 1; }
+}
+
+@keyframes ladybug-out {
+  0% { transform: translate3d(var(--lady-x), var(--lady-y), 0); opacity: 1; }
+  100% { transform: translate3d(18px, -32px, 0); opacity: 0; }
+}
+
+@keyframes html-caret {
+  0%, 45% { opacity: 1; }
+  46%, 100% { opacity: 0; }
+}
+
+@media (max-width: 800px) {
+  .lesson-html .html-hero { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .lesson-html .page { padding: 20px 16px 40px; }
+  .lesson-html h1 { font-size: 1.75rem; }
+  .lesson-html .code-window { width: 100%; }
+  .lesson-html .code-body { font-size: 13px; }
+  .lesson-html .tag { font-size: 13px; }
+  .lesson-html .tag-stage { height: 156px; }
+  .lesson-html .tag-head,
+  .lesson-html .tag-h1 { display: none; }
+  .lesson-html .tag-html { top: 16px; left: 16px; }
+  .lesson-html .tag-body { top: 48px; left: 32px; }
+  .lesson-html .tag-p { top: 80px; left: 32px; }
+  .lesson-html .tag-button { top: 112px; left: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-html .tag {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .lesson-html .bee-ladybug,
+  .lesson-html .caret {
+    animation: none;
+  }
+}

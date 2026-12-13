@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>HTML lessons · BeeSchool</title>
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="html-page.css">
 </head>
-<body>
+<body class="lesson-html">
 <a class="skip" href="#lesson-list">Skip to lessons</a>
 
 <header class="site-header">
@@ -20,7 +21,61 @@
 </header>
 
 <main class="page">
-  <h1>HTML</h1>
+  <div class="html-hero">
+    <div class="html-copy">
+      <h1>HTML</h1>
+      <p class="html-kicker">HTML is the skeleton of every page.</p>
+      <div class="tag-stage" aria-hidden="true">
+        <span class="tag tag-html">&lt;html&gt;</span>
+        <span class="tag tag-head">&lt;head&gt;</span>
+        <span class="tag tag-body">&lt;body&gt;</span>
+        <span class="tag tag-h1">&lt;h1&gt;</span>
+        <span class="tag tag-p">&lt;p&gt;</span>
+        <span class="tag tag-button">&lt;button&gt;</span>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="code-window">
+        <div class="code-chrome">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="code-name">fix-the-button.html</span>
+        </div>
+        <div class="code-body">
+          <div class="code-static">
+            <pre><code>&lt;button&gt;Click me&lt;/button&gt;</code></pre>
+            <p class="fix-badge">Fixed! 🐞</p>
+          </div>
+          <div class="code-live" aria-hidden="true">
+            <pre><code id="typed-code"></code></pre>
+            <p class="fix-badge" id="typed-badge" hidden>Fixed! 🐞</p>
+          </div>
+        </div>
+        <!-- BeeLadybug: copy this span onto another topic page. See .bee-ladybug in html-page.css. -->
+        <span class="ladybug-perch" aria-hidden="true">
+          <span class="bee-ladybug">
+            <svg viewBox="0 0 64 48" focusable="false">
+              <g fill="none" stroke="#1c1611" stroke-width="2.2" stroke-linecap="round">
+                <path d="M16 26 C10 22 8 16 6 13"/>
+                <path d="M15 33 C8 36 6 42 4 45"/>
+                <path d="M48 26 C54 22 56 16 58 13"/>
+                <path d="M49 33 C56 36 58 42 60 45"/>
+              </g>
+              <ellipse cx="32" cy="31" rx="16" ry="13" fill="#d24b4b"/>
+              <path d="M32 19 v23" stroke="#1c1611" stroke-width="1.6"/>
+              <circle cx="26" cy="29" r="2.4" fill="#1c1611"/>
+              <circle cx="39" cy="28" r="2.4" fill="#1c1611"/>
+              <circle cx="27" cy="36" r="2.1" fill="#1c1611"/>
+              <circle cx="38" cy="36" r="2.1" fill="#1c1611"/>
+              <circle cx="32" cy="15" r="7" fill="#2b211c"/>
+              <circle cx="29.4" cy="14.2" r="1.15" fill="#f3e9dc"/>
+              <circle cx="34.6" cy="14.2" r="1.15" fill="#f3e9dc"/>
+            </svg>
+          </span>
+        </span>
+      </div>
+    </div>
+  </div>
+
   <p class="lede">Lessons about the skeleton of a page. A check mark means you finished it on this computer.</p>
   <ul class="lesson-list" id="lesson-list">
     <li>
@@ -40,6 +95,8 @@
   <p>🐝 BeeSchool · open source (MIT) · progress stays in this browser</p>
 </footer>
 
+<script src="../../bee-typer.js" defer></script>
+<script src="html-page.js" defer></script>
 <script src="../../progress.js"></script>
 </body>
 </html>

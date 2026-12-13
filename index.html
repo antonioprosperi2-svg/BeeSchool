@@ -1,115 +1,131 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BeeSchool</title>
-<link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="home.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BeeSchool</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="home.css">
 </head>
+
 <body class="home">
-<a class="skip" href="#topics">Skip to topics</a>
+  <a class="skip" href="#topics">Skip to topics</a>
 
-<header class="site-header">
-  <a class="brand" href="index.html" aria-current="page">🐝 BeeSchool</a>
-  <nav class="site-nav" aria-label="Site">
-    <a href="lessons/html/index.html">HTML</a>
-    <a href="lessons/css/index.html">CSS</a>
-    <a href="lessons/javascript/index.html">JavaScript</a>
-    <a href="playground.html">Playground</a>
-  </nav>
-</header>
+  <header class="site-header">
+    <a class="brand" href="index.html" aria-current="page">🐝 BeeSchool</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="lessons/html/index.html">HTML</a>
+      <a href="lessons/css/index.html">CSS</a>
+      <a href="lessons/javascript/index.html">JavaScript</a>
+      <a href="playground.html">Playground</a>
+    </nav>
+  </header>
 
-<div class="bee-lane" aria-hidden="true">
-  <span class="bee bee-1">
-    <svg viewBox="0 0 64 48" width="40" height="40" focusable="false">
-      <g class="bee-wing wing-left"><ellipse cx="18" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9"/></g>
-      <g class="bee-wing wing-right"><ellipse cx="46" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9"/></g>
-      <ellipse cx="32" cy="28" rx="15" ry="10" fill="#e2b15a"/>
-      <path d="M20 26 h24 M22 31 h20" stroke="#1c1611" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="41" cy="25" r="1.5" fill="#1c1611"/>
-      <circle cx="45" cy="25" r="1.5" fill="#1c1611"/>
-    </svg>
-  </span>
-  <span class="bee bee-2">
-    <svg viewBox="0 0 64 48" width="40" height="40" focusable="false">
-      <g class="bee-wing wing-left"><ellipse cx="18" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9"/></g>
-      <g class="bee-wing wing-right"><ellipse cx="46" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9"/></g>
-      <ellipse cx="32" cy="28" rx="15" ry="10" fill="#e2b15a"/>
-      <path d="M20 26 h24 M22 31 h20" stroke="#1c1611" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="41" cy="25" r="1.5" fill="#1c1611"/>
-      <circle cx="45" cy="25" r="1.5" fill="#1c1611"/>
-    </svg>
-  </span>
-  <span class="bee bee-3">
-    <svg viewBox="0 0 64 48" width="40" height="40" focusable="false">
-      <g class="bee-wing wing-left"><ellipse cx="18" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9"/></g>
-      <g class="bee-wing wing-right"><ellipse cx="46" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9"/></g>
-      <ellipse cx="32" cy="28" rx="15" ry="10" fill="#e2b15a"/>
-      <path d="M20 26 h24 M22 31 h20" stroke="#1c1611" stroke-width="2" stroke-linecap="round"/>
-      <circle cx="41" cy="25" r="1.5" fill="#1c1611"/>
-      <circle cx="45" cy="25" r="1.5" fill="#1c1611"/>
-    </svg>
-  </span>
-</div>
-
-<header class="hero">
-  <img class="banner" src="assets/beeschool-banner.jpg" alt="BeeSchool banner">
-  <div class="hero-layout">
-    <div class="hero-copy">
-      <h1>🐝 BeeSchool</h1>
-      <p>Learn by breaking and fixing. Do the lessons in your browser. No install.</p>
-      <div class="hero-actions">
-        <a class="btn" href="lessons/html/index.html">Start with HTML</a>
-        <a class="btn secondary" href="playground.html">Playground</a>
-      </div>
-    </div>
-    <div class="code-window">
-      <div class="code-chrome">
-        <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="code-name">fix-the-button.html</span>
-      </div>
-      <div class="code-body">
-        <div class="code-static">
-          <pre><code>&lt;button&gt;Click me&lt;/button&gt;</code></pre>
-          <p class="fix-badge">Fixed! 🐝</p>
-        </div>
-        <div class="code-live" aria-hidden="true">
-          <pre><code id="typed-code"></code></pre>
-          <p class="fix-badge" id="typed-badge" hidden>Fixed! 🐝</p>
-        </div>
-      </div>
-    </div>
+  <div class="bee-lane" aria-hidden="true">
+    <span class="bee bee-1">
+      <svg viewBox="0 0 64 48" width="40" height="40" focusable="false">
+        <g class="bee-wing wing-left">
+          <ellipse cx="18" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9" />
+        </g>
+        <g class="bee-wing wing-right">
+          <ellipse cx="46" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9" />
+        </g>
+        <ellipse cx="32" cy="28" rx="15" ry="10" fill="#e2b15a" />
+        <path d="M20 26 h24 M22 31 h20" stroke="#1c1611" stroke-width="2" stroke-linecap="round" />
+        <circle cx="41" cy="25" r="1.5" fill="#1c1611" />
+        <circle cx="45" cy="25" r="1.5" fill="#1c1611" />
+      </svg>
+    </span>
+    <span class="bee bee-2">
+      <svg viewBox="0 0 64 48" width="40" height="40" focusable="false">
+        <g class="bee-wing wing-left">
+          <ellipse cx="18" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9" />
+        </g>
+        <g class="bee-wing wing-right">
+          <ellipse cx="46" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9" />
+        </g>
+        <ellipse cx="32" cy="28" rx="15" ry="10" fill="#e2b15a" />
+        <path d="M20 26 h24 M22 31 h20" stroke="#1c1611" stroke-width="2" stroke-linecap="round" />
+        <circle cx="41" cy="25" r="1.5" fill="#1c1611" />
+        <circle cx="45" cy="25" r="1.5" fill="#1c1611" />
+      </svg>
+    </span>
+    <span class="bee bee-3">
+      <svg viewBox="0 0 64 48" width="40" height="40" focusable="false">
+        <g class="bee-wing wing-left">
+          <ellipse cx="18" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9" />
+        </g>
+        <g class="bee-wing wing-right">
+          <ellipse cx="46" cy="16" rx="11" ry="7" fill="#f1d49a" opacity="0.9" />
+        </g>
+        <ellipse cx="32" cy="28" rx="15" ry="10" fill="#e2b15a" />
+        <path d="M20 26 h24 M22 31 h20" stroke="#1c1611" stroke-width="2" stroke-linecap="round" />
+        <circle cx="41" cy="25" r="1.5" fill="#1c1611" />
+        <circle cx="45" cy="25" r="1.5" fill="#1c1611" />
+      </svg>
+    </span>
   </div>
-</header>
 
-<main class="page" id="topics">
-  <h2 class="sr-only">Topics</h2>
-  <nav class="topic-grid" aria-label="Lesson topics">
-    <a class="topic-btn" href="lessons/html/index.html">
-      <span class="topic-icon" aria-hidden="true">📄</span>
-      <span class="topic-name">HTML</span>
-      <span class="topic-note">the skeleton</span>
-    </a>
-    <a class="topic-btn" href="lessons/css/index.html">
-      <span class="topic-icon" aria-hidden="true">🎨</span>
-      <span class="topic-name">CSS</span>
-      <span class="topic-note">the style</span>
-    </a>
-    <a class="topic-btn" href="lessons/javascript/index.html">
-      <span class="topic-icon" aria-hidden="true">⚡</span>
-      <span class="topic-name">JavaScript</span>
-      <span class="topic-note">the brain</span>
-    </a>
-  </nav>
-  <p class="lede">Or open the playground and write your own page. The preview updates while you type.</p>
-  <p class="center"><a class="btn secondary" href="playground.html">Playground</a></p>
-</main>
+  <header class="hero">
+    <img class="banner" src="assets/beeschool-banner.jpg" alt="BeeSchool banner">
+    <div class="hero-layout">
+      <div class="hero-copy">
+        <h1>🐝 BeeSchool</h1>
+        <p>Learn by breaking and fixing. Do the lessons in your browser. No install.</p>
+        <div class="hero-actions">
+          <a class="btn" href="lessons/html/index.html">Start with HTML</a>
+          <a class="btn secondary" href="playground.html">Playground</a>
+        </div>
+      </div>
+      <div class="code-window">
+        <div class="code-chrome">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="code-name">fix-the-button.html</span>
+        </div>
+        <div class="code-body">
+          <div class="code-static">
+            <pre><code>&lt;button&gt;Click me&lt;/button&gt;</code></pre>
+            <p class="fix-badge">Fixed! 🐝</p>
+          </div>
+          <div class="code-live" aria-hidden="true">
+            <pre><code id="typed-code"></code></pre>
+            <p class="fix-badge" id="typed-badge" hidden>Fixed! 🐞</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
 
-<footer class="site-footer">
-  <p>🐝 BeeSchool · open source (MIT) · progress stays in this browser</p>
-</footer>
+  <main class="page" id="topics">
+    <h2 class="sr-only">Topics</h2>
+    <nav class="topic-grid" aria-label="Lesson topics">
+      <a class="topic-btn" href="lessons/html/index.html">
+        <span class="topic-icon" aria-hidden="true">📄</span>
+        <span class="topic-name">HTML</span>
+        <span class="topic-note">the skeleton</span>
+      </a>
+      <a class="topic-btn" href="lessons/css/index.html">
+        <span class="topic-icon" aria-hidden="true">🎨</span>
+        <span class="topic-name">CSS</span>
+        <span class="topic-note">the style</span>
+      </a>
+      <a class="topic-btn" href="lessons/javascript/index.html">
+        <span class="topic-icon" aria-hidden="true">⚡</span>
+        <span class="topic-name">JavaScript</span>
+        <span class="topic-note">the brain</span>
+      </a>
+    </nav>
+    <p class="lede">Or open the playground and write your own page. The preview updates while you type.</p>
+    <p class="center"><a class="btn secondary" href="playground.html">Playground</a></p>
+  </main>
 
-<script src="home.js" defer></script>
+  <footer class="site-footer">
+    <p>🐝 BeeSchool · open source (MIT) · progress stays in this browser</p>
+  </footer>
+
+  <script src="bee-typer.js" defer></script>
+  <script src="home.js" defer></script>
 </body>
+
 </html>
