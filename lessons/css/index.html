@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CSS lessons · BeeSchool</title>
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="css-page.css">
 </head>
-<body>
+<body class="lesson-css">
 <a class="skip" href="#lesson-list">Skip to lessons</a>
 
 <header class="site-header">
@@ -20,7 +21,60 @@
 </header>
 
 <main class="page">
-  <h1>CSS</h1>
+  <div class="css-hero">
+    <div class="css-copy">
+      <h1>CSS</h1>
+      <p class="css-kicker">CSS paints the page.</p>
+      <div class="paint-stage" aria-hidden="true">
+        <span class="drop drop-1"></span>
+        <span class="drop drop-2"></span>
+        <span class="drop drop-3"></span>
+        <span class="drop drop-4"></span>
+        <span class="drop drop-5"></span>
+        <span class="swatch"><span class="swatch-paint"></span></span>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="code-window">
+        <div class="code-chrome">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="code-name">fix-the-color.css</span>
+        </div>
+        <div class="code-body">
+          <div class="code-static">
+            <pre><code>color: red;</code></pre>
+            <p class="fix-badge">Fixed! 🐞</p>
+          </div>
+          <div class="code-live" aria-hidden="true">
+            <pre><code id="typed-code"></code></pre>
+            <p class="fix-badge" id="typed-badge" hidden>Fixed! 🐞</p>
+          </div>
+        </div>
+        <span class="ladybug-perch" aria-hidden="true">
+          <span class="bee-ladybug">
+            <svg viewBox="0 0 64 48" focusable="false">
+              <g fill="none" stroke="#1c1611" stroke-width="2.2" stroke-linecap="round">
+                <path d="M16 26 C10 22 8 16 6 13"/>
+                <path d="M15 33 C8 36 6 42 4 45"/>
+                <path d="M48 26 C54 22 56 16 58 13"/>
+                <path d="M49 33 C56 36 58 42 60 45"/>
+              </g>
+              <ellipse cx="32" cy="31" rx="16" ry="13" fill="#d24b4b"/>
+              <path d="M32 19 v23" stroke="#1c1611" stroke-width="1.6"/>
+              <circle cx="26" cy="29" r="2.4" fill="#1c1611"/>
+              <circle cx="39" cy="28" r="2.4" fill="#1c1611"/>
+              <circle cx="27" cy="36" r="2.1" fill="#1c1611"/>
+              <circle cx="38" cy="36" r="2.1" fill="#1c1611"/>
+              <circle cx="32" cy="15" r="7" fill="#2b211c"/>
+              <circle cx="29.4" cy="14.2" r="1.15" fill="#f3e9dc"/>
+              <circle cx="34.6" cy="14.2" r="1.15" fill="#f3e9dc"/>
+            </svg>
+          </span>
+        </span>
+      </div>
+    </div>
+  </div>
+
   <p class="lede">Lessons about color and style. A check mark means you finished it on this computer.</p>
   <ul class="lesson-list" id="lesson-list">
     <li>
@@ -40,6 +94,8 @@
   <p>🐝 BeeSchool · open source (MIT) · progress stays in this browser</p>
 </footer>
 
+<script src="../../bee-typer.js" defer></script>
+<script src="css-page.js" defer></script>
 <script src="../../progress.js"></script>
 </body>
 </html>

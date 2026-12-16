@@ -27,11 +27,24 @@ Open `index.html` in your browser, or use the GitHub Pages site. Nothing to inst
 
 **Playground** on the home page opens the original demo. You can still open each lesson's `start/index.html` on its own.
 
+## Topic lists
+
+The home page stays honey and cocoa. Each topic list can have its own accent, in its own CSS and JS files, without changing the shared `styles.css`.
+
+| List | Look |
+|---|---|
+| [HTML](lessons/html/index.html) | Muted orange. Tags fall and stack into a page skeleton. A ladybug lands on `<buton>` and the line is fixed to `<button>`. |
+| [CSS](lessons/css/index.html) | Muted blue. Drops of color fall and paint a grey box. A ladybug lands on `colr: red;` and the line is fixed to `color: red;`. |
+
+The typing loop lives in `bee-typer.js`. With reduced motion, the animations stop and the fixed code is shown at once. The JavaScript list still uses the shared styles.
+
 ## 📁 Project structure
 
 | Path | What it is |
 |---|---|
-| `index.html`, `home.css`, `home.js` | The home page (honey theme, typing code, flying bees) |
+| `index.html`, `home.css`, `home.js`, `bee-typer.js` | The home page (honey theme, typing code, flying bees) and the shared typing loop |
+| `lessons/html/html-page.css`, `lessons/html/html-page.js` | HTML list: orange theme, falling tags, ladybug |
+| `lessons/css/css-page.css`, `lessons/css/css-page.js` | CSS list: blue theme, falling drops, ladybug |
 | `styles.css` | Shared styles for all pages |
 | `lessons/` | The lessons: `html/`, `css/`, `javascript/`, each with `start` and `solution` |
 | `lesson.html`, `lesson.js`, `progress.js` | The lesson page and the saved progress |

@@ -1,0 +1,386 @@
+/* CSS lessons page only. Loaded after styles.css, scoped to body.lesson-css.
+   Honey/cocoa base matches the homepage. The accent is CSS blue, softened. */
+
+.lesson-css {
+  --home-bg: #1c1611;
+  --home-surface: #261e17;
+  --home-surface-2: #30261d;
+  --home-border: #4a3b2c;
+  --home-text: #f3e9dc;
+  --home-muted: #cdbfae;
+  --home-on-accent: #1c1611;
+  --home-ok: #9ccf8f;
+  --home-code: #241910;
+  --css-accent: #7aa2d4;
+  --css-accent-soft: #c5d7ee;
+  --css-bug: #f0a090;
+  --css-grey: #6a635b;
+  background:
+    radial-gradient(820px 340px at 80% -12%, #243044 0%, transparent 62%),
+    var(--home-bg);
+  color: var(--home-text);
+  overflow-x: hidden;
+}
+
+.lesson-css :focus-visible {
+  outline-color: var(--css-accent);
+}
+
+.lesson-css .skip {
+  background: var(--css-accent);
+  color: var(--home-on-accent);
+}
+
+.lesson-css .site-header {
+  background: var(--home-surface);
+  border-bottom-color: var(--home-border);
+}
+
+.lesson-css .brand,
+.lesson-css .site-nav a[aria-current="page"] {
+  color: var(--css-accent);
+}
+
+.lesson-css .site-nav a {
+  color: var(--home-text);
+}
+
+.lesson-css h1 {
+  margin: 0;
+  color: var(--css-accent-soft);
+  font-size: clamp(2rem, 5vw, 3rem);
+}
+
+.lesson-css .lede,
+.lesson-css .summary,
+.lesson-css .site-footer {
+  color: var(--home-muted);
+}
+
+.lesson-css .site-footer {
+  border-top-color: var(--home-border);
+}
+
+.lesson-css .css-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(260px, 440px);
+  gap: 32px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.lesson-css .css-kicker {
+  margin: 10px 0 0;
+  max-width: 36rem;
+  color: var(--home-muted);
+  font-size: 1.15rem;
+}
+
+.lesson-css .paint-stage {
+  position: relative;
+  height: 220px;
+  margin-top: 18px;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--home-code);
+  border: 1px solid var(--home-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+
+.lesson-css .swatch {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 22px;
+  height: 84px;
+  border-radius: 12px;
+  background: var(--css-grey);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.lesson-css .swatch-paint {
+  position: absolute;
+  inset: 0;
+  background: var(--css-accent);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  animation: css-paint 12s linear infinite;
+}
+
+.lesson-css .drop {
+  position: absolute;
+  bottom: 108px;
+  width: 14px;
+  height: 18px;
+  border-radius: 50% 50% 45% 45%;
+  opacity: 0;
+  pointer-events: none;
+  animation-duration: 12s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.lesson-css .drop-1 { left: 16%; background: #9ec3ea; animation-name: css-drop-1; }
+.lesson-css .drop-2 { left: 32%; background: #7aa2d4; animation-name: css-drop-2; }
+.lesson-css .drop-3 { left: 48%; background: #6d94c8; animation-name: css-drop-3; }
+.lesson-css .drop-4 { left: 64%; background: #b7d4f2; animation-name: css-drop-4; }
+.lesson-css .drop-5 { left: 78%; background: #8eb4e0; animation-name: css-drop-5; }
+
+.lesson-css .demo {
+  position: relative;
+  min-width: 0;
+}
+
+.lesson-css .code-window {
+  position: relative;
+  min-width: 0;
+  background: var(--home-code);
+  border: 1px solid var(--home-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.lesson-css .code-chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 52px 10px 12px;
+  background: var(--home-surface-2);
+  border-bottom: 1px solid var(--home-border);
+}
+
+.lesson-css .dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.lesson-css .dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: block;
+  background: var(--home-border);
+}
+
+.lesson-css .dots i:first-child { background: var(--css-bug); }
+.lesson-css .dots i:nth-child(2) { background: var(--css-accent); }
+.lesson-css .dots i:nth-child(3) { background: var(--home-ok); }
+
+.lesson-css .code-name {
+  color: var(--home-muted);
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 13px;
+}
+
+.lesson-css .code-body {
+  position: relative;
+  height: 9.5rem;
+  padding: 14px 16px;
+  overflow: auto;
+  color: var(--home-text);
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.lesson-css .code-body pre {
+  margin: 0;
+  white-space: pre;
+}
+
+.lesson-css .fix-badge {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--home-ok);
+  color: var(--home-on-accent);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.lesson-css .code-live { display: none; }
+
+.lesson-css .code-window.is-playing .code-static {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.lesson-css .code-window.is-playing .code-live { display: block; }
+
+.lesson-css .bug-line {
+  color: var(--css-bug);
+  text-decoration: underline wavy var(--css-bug);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.lesson-css .caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--css-accent);
+  vertical-align: text-bottom;
+  animation: css-caret 1s steps(1) infinite;
+}
+
+/* BeeLadybug: same inline SVG as the HTML lessons page (class "bee-ladybug").
+   css-page.js adds is-arriving, is-landed, and is-leaving. */
+.lesson-css .ladybug-perch {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  width: 36px;
+  height: 28px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.lesson-css .bee-ladybug,
+.lesson-css .bee-ladybug svg {
+  display: block;
+  width: 36px;
+  height: 28px;
+}
+
+.lesson-css .code-window.is-playing .bee-ladybug:not(.is-arriving):not(.is-landed):not(.is-leaving) {
+  opacity: 0;
+}
+
+.lesson-css .bee-ladybug.is-arriving {
+  animation: css-lady-in 0.7s ease-out forwards;
+}
+
+.lesson-css .bee-ladybug.is-landed {
+  transform: translate3d(var(--lady-x), var(--lady-y), 0);
+  opacity: 1;
+}
+
+.lesson-css .bee-ladybug.is-leaving {
+  animation: css-lady-out 0.6s ease-in forwards;
+}
+
+.lesson-css .lesson-link {
+  min-height: 44px;
+  background: var(--home-surface);
+  color: var(--home-text);
+  border: 1px solid var(--home-border);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+}
+
+.lesson-css .lesson-link:hover,
+.lesson-css .lesson-link.is-done {
+  border-color: var(--css-accent);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.22);
+}
+
+.lesson-css .mark,
+.lesson-css .status {
+  color: var(--css-accent-soft);
+}
+
+@keyframes css-drop-1 {
+  0% { transform: translate3d(0, -170px, 0); opacity: 0; }
+  6% { opacity: 1; }
+  16% { transform: translate3d(0, 0, 0); opacity: 1; }
+  26% { opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes css-drop-2 {
+  0%, 8% { transform: translate3d(0, -170px, 0); opacity: 0; }
+  14% { opacity: 1; }
+  24% { transform: translate3d(0, 0, 0); opacity: 1; }
+  34% { opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes css-drop-3 {
+  0%, 16% { transform: translate3d(0, -170px, 0); opacity: 0; }
+  22% { opacity: 1; }
+  32% { transform: translate3d(0, 0, 0); opacity: 1; }
+  42% { opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes css-drop-4 {
+  0%, 24% { transform: translate3d(0, -170px, 0); opacity: 0; }
+  30% { opacity: 1; }
+  40% { transform: translate3d(0, 0, 0); opacity: 1; }
+  50% { opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes css-drop-5 {
+  0%, 32% { transform: translate3d(0, -170px, 0); opacity: 0; }
+  38% { opacity: 1; }
+  48% { transform: translate3d(0, 0, 0); opacity: 1; }
+  58% { opacity: 0; }
+  100% { transform: translate3d(0, 0, 0); opacity: 0; }
+}
+
+@keyframes css-paint {
+  0%, 34% { transform: scaleY(0); }
+  58% { transform: scaleY(1); }
+  82% { transform: scaleY(1); }
+  94%, 100% { transform: scaleY(0); }
+}
+
+@keyframes css-lady-in {
+  0% { transform: translate3d(0, 0, 0); opacity: 1; }
+  100% { transform: translate3d(var(--lady-x), var(--lady-y), 0); opacity: 1; }
+}
+
+@keyframes css-lady-out {
+  0% { transform: translate3d(var(--lady-x), var(--lady-y), 0); opacity: 1; }
+  100% { transform: translate3d(18px, -32px, 0); opacity: 0; }
+}
+
+@keyframes css-caret {
+  0%, 45% { opacity: 1; }
+  46%, 100% { opacity: 0; }
+}
+
+@media (max-width: 800px) {
+  .lesson-css .css-hero { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .lesson-css .page { padding: 20px 16px 40px; }
+  .lesson-css h1 { font-size: 1.75rem; }
+  .lesson-css .code-window { width: 100%; }
+  .lesson-css .code-body { font-size: 13px; }
+  .lesson-css .paint-stage { height: 180px; }
+  .lesson-css .drop-4,
+  .lesson-css .drop-5 { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lesson-css .drop {
+    animation: none;
+    opacity: 0;
+  }
+
+  .lesson-css .swatch-paint {
+    animation: none;
+    transform: none;
+    opacity: 1;
+  }
+
+  .lesson-css .bee-ladybug,
+  .lesson-css .caret {
+    animation: none;
+  }
+}
