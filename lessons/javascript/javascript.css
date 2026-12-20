@@ -1,0 +1,288 @@
+/* JavaScript lessons page only. Loaded after styles.css and scoped to body.js-page. */
+
+.js-page {
+  --js-bg: #1c1611;
+  --js-surface: #261e17;
+  --js-surface-2: #30261d;
+  --js-border: #4a3b2c;
+  --js-text: #f3e9dc;
+  --js-muted: #cdbfae;
+  --js-accent: #e6c85c;
+  --js-accent-soft: #f4e4a6;
+  --js-on-accent: #1c1611;
+  --js-bug: #e8927c;
+  --js-ok: #9ccf8f;
+  --js-code: #241910;
+  background:
+    radial-gradient(880px 380px at 50% -8%, #3a2c20 0%, transparent 68%),
+    var(--js-bg);
+  color: var(--js-text);
+  overflow-x: hidden;
+}
+
+.js-page :focus-visible { outline-color: var(--js-accent); }
+
+.js-page .skip {
+  background: var(--js-accent);
+  color: var(--js-on-accent);
+}
+
+.js-page .site-header {
+  background: var(--js-surface);
+  border-bottom-color: var(--js-border);
+}
+
+.js-page .brand { color: var(--js-accent); }
+
+.js-page .site-nav a { color: var(--js-text); }
+
+.js-page .site-nav a[aria-current="page"] { color: var(--js-accent); }
+
+.js-page h1,
+.js-page h2 { color: var(--js-accent-soft); }
+
+.js-page .lede { color: var(--js-muted); }
+
+.js-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px);
+  gap: 28px;
+  align-items: center;
+  margin-bottom: 36px;
+}
+
+.js-hero-copy { min-width: 0; }
+
+.js-hero h1 { margin-bottom: 8px; }
+
+.engine {
+  position: relative;
+  min-height: 200px;
+  padding: 18px;
+  background: var(--js-surface);
+  border: 1px solid var(--js-border);
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.gear {
+  position: absolute;
+  line-height: 1;
+  animation: gear-turn 18s linear infinite;
+}
+
+.gear-a { top: 14px; left: 24px; font-size: 3.6rem; }
+
+.gear-b {
+  top: 58px;
+  left: 72px;
+  font-size: 2.3rem;
+  animation-direction: reverse;
+  animation-duration: 11s;
+}
+
+.gear-c {
+  top: 34px;
+  right: 34px;
+  font-size: 1.9rem;
+  animation-duration: 14s;
+}
+
+@keyframes gear-turn {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.engine-log {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 14px;
+  height: 4.2em;
+  overflow: hidden;
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--js-muted);
+  -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
+}
+
+.engine-log-track { animation: log-scroll 9s linear infinite; }
+
+.engine-log-track span {
+  display: block;
+  white-space: nowrap;
+}
+
+.engine-log-track em {
+  font-style: normal;
+  color: var(--js-accent);
+}
+
+@keyframes log-scroll {
+  from { transform: translateY(0); }
+  to { transform: translateY(-50%); }
+}
+
+.demo { margin-bottom: 38px; }
+
+.demo-note {
+  margin: 0 0 14px;
+  max-width: 44rem;
+  color: var(--js-muted);
+}
+
+.code-window {
+  max-width: 540px;
+  background: var(--js-code);
+  border: 1px solid var(--js-border);
+  border-radius: 14px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.code-chrome {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  background: var(--js-surface-2);
+  border-bottom: 1px solid var(--js-border);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.dots i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--js-border);
+}
+
+.dots i:first-child { background: var(--js-bug); }
+.dots i:nth-child(2) { background: var(--js-accent); }
+.dots i:nth-child(3) { background: var(--js-ok); }
+
+.code-name {
+  color: var(--js-muted);
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 13px;
+}
+
+.code-body {
+  position: relative;
+  min-height: 6.5rem;
+  padding: 14px 16px;
+  color: var(--js-text);
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.code-body pre { margin: 0; white-space: pre; }
+
+.fix-badge {
+  display: inline-block;
+  margin: 12px 0 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--js-ok);
+  color: var(--js-on-accent);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.bug-line {
+  color: var(--js-bug);
+  text-decoration: underline wavy var(--js-bug);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 2px;
+  background: var(--js-accent);
+  vertical-align: text-bottom;
+  animation: caret-blink 1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  0%, 45% { opacity: 1; }
+  46%, 100% { opacity: 0; }
+}
+
+.ladybug {
+  position: absolute;
+  top: 10px;
+  right: 16px;
+  font-size: 1.35rem;
+  line-height: 1;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(90px, -60px) rotate(-35deg);
+}
+
+.ladybug.is-landing {
+  animation: ladybug-land 0.9s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+
+@keyframes ladybug-land {
+  0% { opacity: 0; transform: translate(90px, -60px) rotate(-35deg); }
+  55% { opacity: 1; transform: translate(8px, 4px) rotate(10deg); }
+  75% { transform: translate(0, -3px) rotate(-6deg); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(0deg); }
+}
+
+.js-page .lesson-link {
+  background: var(--js-surface);
+  border-color: var(--js-border);
+}
+
+.js-page .lesson-link:hover,
+.js-page .lesson-link.is-done { border-color: var(--js-accent); }
+
+.js-page .summary { color: var(--js-muted); }
+
+.js-page .mark,
+.js-page .status { color: var(--js-accent); }
+
+.js-page .site-footer {
+  color: var(--js-muted);
+  border-top-color: var(--js-border);
+}
+
+@media (max-width: 800px) {
+  .js-hero { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .js-page .page { padding: 20px 16px 40px; }
+  .engine { min-height: 170px; }
+  .gear-a { left: 18px; font-size: 2.8rem; }
+  .gear-b { top: 54px; left: 68px; font-size: 1.8rem; }
+  .gear-c { display: none; }
+  .code-body { font-size: 13px; }
+  .ladybug { right: 10px; font-size: 1.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gear,
+  .engine-log-track,
+  .caret,
+  .ladybug { animation: none; }
+
+  .ladybug {
+    opacity: 1;
+    transform: none;
+  }
+}
